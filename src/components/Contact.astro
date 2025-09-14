@@ -1,0 +1,17 @@
+<section class="bg-white border border-slate-200 rounded-lg shadow-sm p-6">
+  <h3 class="text-2xl font-semibold text-[var(--color-skaut-blue)] mb-3">Spojte se s námi</h3>
+  <p>
+    Máte zájem o využití systému kissj pro vaši akci, potřebujete poradit, nebo se chcete zapojit do našeho týmu?
+    Neváhejte nás kontaktovat!
+  </p>
+  <p class="mt-2">
+    <strong>E-mail:</strong>
+    <a
+      class="underline text-[var(--color-skaut-blue)]"
+      href={"mailto:" + Astro.props.mail}
+    >{Astro.props.mail}</a>
+  </p>
+  <p class="mt-2">
+    Sledujte také <a class="underline text-[var(--color-skaut-blue)]" href={Astro.props.github} target="_blank" rel="noopener noreferrer">vývoj kissj na GitHubu</a>.
+  </p>
+</section>

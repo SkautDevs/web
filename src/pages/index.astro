@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import KissjInfo from '../components/KissjInfo.astro';
+import Services from '../components/Services.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout title="Skautský Registrační Tým" description="Zjednodušujeme registrace na skautské akce">
+
+  <HeroSection />
+
+  <section class="max-w-5xl mx-auto px-4 py-12 grid gap-6 md:grid-cols-2">
+    <KissjInfo />
+    <Services />
+    <Contact mail="tbd@example.com" github="https://github.com/SkautDevs/kissj" />
+  </section>
+
+</Layout>
+
