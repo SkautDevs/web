@@ -1,0 +1,58 @@
+---
+// Small finished KISSJ features: two belts of solid chips that roll in opposite directions and stop on hover.
+// 16 chips per belt (about 2370 px), so one screen does not show the same chip twice up to that width.
+// Every item was checked on 2026-12-11 against the production branch (origin/master) of SkautDevs/kissj:
+// a named route, a module in src/, or a stylesheet. Features that are only on staging are left out.
+const done: { t: string; d: string }[] = [
+  { t: 'Import ze skautISu', d: '<circle cx="42" cy="30" r="14"/><path d="M16 98c0-34 52-34 52 0M92 18v54M74 54l18 18 18-18"/>' },
+  { t: 'Splátky', d: '<circle cx="60" cy="55" r="42"/><path d="M60 55V13M60 55l36 22M60 55L24 77"/>' },
+  { t: 'Potvrzení o platbě', d: '<path d="M26 8h68v94l-11-8-11 8-12-8-12 8-11-8-11 8z"/><path d="M42 50l12 12 24-26"/>' },
+  { t: 'Předání místa', d: '<path d="M18 38h76M76 18l20 20-20 20M102 76H26M44 56L24 76l20 20"/>' },
+  { t: 'Počty jídel', d: '<path d="M14 54h92c0 26-20 44-46 44S14 80 14 54zM44 38c-6-8 6-12 0-22M62 38c-6-8 6-12 0-22M80 38c-6-8 6-12 0-22"/>' },
+  { t: 'Finance akce', d: '<path d="M14 100h92M28 100V62M52 100V38M76 100V52M100 100V18"/>' },
+  { t: 'Tmavý režim', d: '<path d="M92 68A40 40 0 0 1 50 14 44 44 0 1 0 92 68z"/>' },
+  { t: 'Volná místa', d: '<path d="M14 84a46 46 0 0 1 92 0"/><path d="M60 84l22-30"/><circle cx="60" cy="84" r="5"/>' },
+  { t: 'Velikosti triček', d: '<path d="M42 12L14 28l12 22 14-8v56h40V42l14 8 12-22L78 12c-4 12-32 12-36 0z"/>' },
+  { t: 'Technické týmy', d: '<circle cx="60" cy="55" r="16"/><path d="M60 12v14M60 84v14M17 55h14M89 55h14M30 25l10 10M80 75l10 10M90 25L80 35M40 75L30 85"/>' },
+  { t: 'Zvací odkaz pro orgy', d: '<circle cx="34" cy="55" r="20"/><path d="M54 55h54M90 55v18M104 55v14"/>' },
+  { t: 'Vrácení ke schválení', d: '<path d="M30 92h44a26 26 0 0 0 0-52H22M42 20L22 40l20 20"/>' },
+  { t: 'Storno s důvodem', d: '<circle cx="60" cy="55" r="42"/><path d="M42 37l36 36M78 37L42 73"/>' },
+  { t: 'Převod platby', d: '<circle cx="34" cy="55" r="22"/><path d="M64 55h44M90 37l18 18-18 18"/>' },
+  { t: 'Import z CSV', d: '<rect x="14" y="50" width="92" height="48" rx="4"/><path d="M14 74h92M46 50v48M78 50v48M60 6v30M48 26l12 12 12-12"/>' },
+  { t: 'Prázdné jmenovky', d: '<path d="M44 6l16 26 16-26"/><rect x="26" y="32" width="68" height="70" rx="6"/>' },
+  { t: 'Krátký odkaz', d: '<rect x="10" y="38" width="58" height="34" rx="17"/><rect x="52" y="38" width="58" height="34" rx="17"/>' },
+  { t: 'Nahrávání souborů', d: '<path d="M18 62v36h84V62M60 72V12M40 32l20-20 20 20"/>' },
+  { t: 'Poznámky adminů', d: '<path d="M16 12h88v62L78 100H16zM104 74H78v26M34 36h52M34 56h34"/>' },
+  { t: 'Slevy a příplatky', d: '<circle cx="34" cy="30" r="14"/><circle cx="86" cy="80" r="14"/><path d="M92 16L28 94"/>' },
+  { t: 'Kontingenty', d: '<path d="M24 104V10M24 14h42l-10 16 10 16H24M70 104V40M70 44h34l-8 13 8 13H70"/>' },
+  { t: 'Kapacity rolí', d: '<circle cx="60" cy="30" r="14"/><path d="M34 98c0-34 52-34 52 0M14 98c0-20 10-28 20-30M106 98c0-20-10-28-20-30"/>' },
+  { t: 'Oddíl na kód', d: '<rect x="12" y="30" width="96" height="50" rx="12"/><path d="M32 55h.1M51 55h.1M70 55h.1M89 55h.1"/>' },
+  { t: 'Změna role', d: '<circle cx="60" cy="30" r="14"/><path d="M36 74c0-26 48-26 48 0M26 94h68M80 82l14 12-14 12"/>' },
+  { t: 'Soupisky družin', d: '<path d="M16 22h.1M16 55h.1M16 88h.1M40 22h64M40 55h64M40 88h44"/>' },
+  { t: 'Úpravy po uzamčení', d: '<rect x="24" y="50" width="72" height="50" rx="8"/><path d="M40 50V34a20 20 0 0 1 38-9M60 68v14"/>' },
+  { t: 'Příjezd a odjezd', d: '<rect x="14" y="20" width="92" height="80" rx="8"/><path d="M14 44h92M38 8v22M82 8v22M34 72h52M72 60l14 12-14 12"/>' },
+  { t: 'Automatické maily', d: '<rect x="12" y="22" width="96" height="68" rx="6"/><path d="M12 28l48 36 48-36"/>' },
+  { t: 'Statistiky akce', d: '<path d="M14 14v84h92M30 78l22-26 18 14 30-38"/>' },
+  { t: 'Hlídání chyb', d: '<path d="M60 12c-20 0-30 14-30 34v22L18 84h84L90 68V46c0-20-10-34-30-34zM50 96a10 10 0 0 0 20 0"/>' },
+  { t: 'Celá družina u brány', d: '<circle cx="36" cy="34" r="12"/><circle cx="76" cy="34" r="12"/><path d="M14 84c0-28 44-28 44 0M56 70c8-12 34-10 40 4M70 92l12 12 24-26"/>' },
+  { t: 'Odchod z akce', d: '<path d="M54 12H26c-6 0-10 4-10 10v66c0 6 4 10 10 10h28M50 55h56M88 35l20 20-20 20"/>' },
+];
+const half = Math.ceil(done.length / 2);
+const belts = [done.slice(0, half), done.slice(half)];
+---
+<section class="belts belts--done" aria-label="A taky umí">
+  {belts.map((belt, b) => (
+    <div class={`belt${b % 2 ? ' belt--rev' : ''}`}>
+      <div class="belt-track">
+        {[0, 1, 2, 3].map((copy) =>
+          belt.map((f) => (
+            <span class="chip" aria-hidden={copy ? 'true' : undefined}>
+              <span class="chip-art"><svg viewBox="0 0 120 110" aria-hidden="true" set:html={f.d} /></span>
+              <span class="tag">{f.t}</span>
+            </span>
+          )),
+        )}
+      </div>
+    </div>
+  ))}
+</section>

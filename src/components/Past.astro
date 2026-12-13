@@ -1,0 +1,56 @@
+---
+// Events KISSJ has run registration for — a hand-kept list. One pile per event series, so a returning
+// event reads as one customer who came back: one pebble per logo, one chip per year it was used.
+// Editions with `open` have registration running now.
+const L = '/assets/logos/';
+// `tag`: letters drawn under the logo, for an event that has no logo of its own and borrows Junák's.
+type Edition = { n: string; f: string; y: number[]; url?: string; open?: boolean; tag?: string };
+// Links go to the event's own website (taken from each event's KISSJ landing page), never to the
+// registration. CEJ 2024 has none: its site cej24.sk no longer answers.
+const series: Edition[][] = [
+  [
+    { n: 'CEJ 2018', f: 'logo_cej18.png', y: [2018], url: 'https://cej2018.skauting.cz/' },
+    { n: 'IRIS CEJ 2022', f: 'logo_cej22_200.png', y: [2022], url: 'https://cej2022.skauting.cz/' },
+    { n: 'SK CEJ 2024', f: 'logo_cej24_color_160.png', y: [2024] },
+    { n: 'CEJ 2026 Hungary', f: 'logo_cej26_color_white_bg_180.png', y: [2026], url: 'https://skautdevs.github.io/cej26-web/' },
+  ],
+  [{ n: 'Korbo', f: 'logo_korbo_1272.png', y: [2018, 2019, 2021, 2022, 2023, 2025, 2026], url: 'https://korbo.skauting.cz/' }],
+  [
+    { n: 'Navigamus 2022', f: 'logo_navigamus21_modra_200.png', y: [2022], url: 'https://navigamus.cz/' },
+    { n: 'Navigamus 2025', f: 'logo_navigamus25_white_bg_172.png', y: [2025], url: 'https://navigamus.cz/' },
+    { n: 'Navigamus 2027', f: 'logo_navigamus27_color.png', y: [2027], url: 'https://navigamus.cz/', open: true },
+  ],
+  [
+    { n: 'Obrok 2024', f: 'logo_obrok24.png', y: [2024], url: 'https://obrok24.cz/' },
+    { n: 'Obrok 2027', f: 'logo_obrok27_full_640.png', y: [2027], url: 'https://obrok.skaut.cz/', open: true },
+  ],
+  [{ n: 'Jihočeské Jamboree 2025', f: 'logo_jj25_172.png', y: [2025], url: 'https://jj2025.skauting.cz/' }],
+  [{ n: 'Skautské Fórum Mladých 2027', f: 'logo_skaut_white_bg_800.png', y: [2027], url: 'https://sfm.skaut.cz/', open: true, tag: 'SFM' }],
+];
+let k = 0;
+const tilt = () => [-5, 4, -3, 6, -4, 3][k % 6];
+const blob = () => `var(--blob-${(k++ % 4) + 1})`;
+---
+<div class="series-wall">
+  {series.map((eds) => (
+    <div class="series">
+      {eds.map((e, i) => {
+        const href = e.url;
+        const cls = `ed${e.open ? ' ed--open' : ''}${i === eds.length - 1 ? ' ed--last' : ''}`;
+        const style = `--r:${tilt()}deg;--blob:${blob()}`;
+        const inner = (
+          <>
+            <span class={`evt${e.tag ? ' evt--tag' : ''}`}>
+              <img src={L + e.f} alt={e.n} loading="lazy" />
+              {e.tag && <b class="display" aria-hidden="true">{e.tag}</b>}
+            </span>
+            <span class="yrs">{e.y.map((y) => <i class="display">’{String(y).slice(2)}</i>)}</span>
+          </>
+        );
+        return href
+          ? <a class={cls} href={href} title={e.open ? `${e.n} — registrace běží` : e.n} style={style}>{inner}</a>
+          : <span class={cls} title={e.n} style={style}>{inner}</span>;
+      })}
+    </div>
+  ))}
+</div>

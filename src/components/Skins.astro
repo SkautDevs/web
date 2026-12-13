@@ -1,0 +1,67 @@
+---
+// "Re-dress me": each screen is a real screenshot of production KISSJ in that event's stylesheet
+// (public landing pages, both sides taken 2026-12-13 at the same size). A click dresses this whole
+// page the same way. The sun/moon switch flips the page and the four screens between light and dark.
+const skins = [
+  { id: 'base', name: 'Bez akce', dark: '#0b1426' },
+  { id: 'o27', name: 'Obrok 27', dark: '#15133f' },
+  { id: 'n27', name: 'Navigamus 27', dark: '#1b0e44' },
+  { id: 'cej26', name: 'CEJ 26', dark: '#1b1b17' },
+];
+// `dark` is the page colour of the dark screenshot: the screen behind it takes that colour, so a tilted
+// screen shows no white hairline where its edge is smoothed.
+---
+<div class="skins" role="group" aria-label="Převlékni web do stylu akce">
+  <div class="skins-top">
+    <button type="button" class="theme" role="switch" aria-checked="false" aria-label="Tmavý režim">
+      <span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.3 5.4l1.7 1.6M17 17l1.7 1.6M18.7 5.4 17 7M7 17l-1.7 1.6" /></svg></span>
+      <span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 14.6A8 8 0 0 1 9.3 4.3a8 8 0 1 0 10.3 10.3z" /></svg></span>
+    </button>
+    <span class="skins-hint display">
+      Každá akce ve svém. Klikni a převlékni web
+      <svg viewBox="0 0 60 48" aria-hidden="true"><path d="M6 8c2 22 16 32 44 30M36 24l16 14-18 8" /></svg>
+    </span>
+  </div>
+  {skins.map((s) => (
+    <button type="button" data-skin={s.id} aria-pressed={s.id === 'base' ? 'true' : 'false'}>
+      <span class="screen" style={`--shot-dark: ${s.dark}`}>
+        <span class="screen-bar"><i></i><i></i><i></i></span>
+        <img class="shot--light" src={`/assets/skins/${s.id}.jpg`} alt="" width="640" height="427" loading="lazy" />
+        <img class="shot--dark" src={`/assets/skins/${s.id}-dark.jpg`} alt="" width="640" height="427" loading="lazy" />
+      </span>
+      <span class="tag">{s.name}</span>
+    </button>
+  ))}
+</div>
+<script is:inline>
+  {
+    // The script in <head> has already dressed <html> from the address; here the buttons catch up and take clicks.
+    const root = document.documentElement;
+    const skinButtons = document.querySelectorAll('.skins button[data-skin]');
+    const themeSwitch = document.querySelector('.skins .theme');
+    const show = () => {
+      skinButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skin === root.dataset.skin)));
+      themeSwitch.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
+    };
+    // A click also writes the choice into the address (?skin=o27&theme=dark), so a reload keeps it and the dressed
+    // page can be shared. The plain address opens the neutral skin on the side the visitor's system asks for.
+    const keepInAddress = (name, value) => {
+      const url = new URL(location.href);
+      if (value === null) url.searchParams.delete(name);
+      else url.searchParams.set(name, value);
+      history.replaceState(null, '', url);
+    };
+    skinButtons.forEach((b) => b.addEventListener('click', () => {
+      root.dataset.skin = b.dataset.skin;
+      keepInAddress('skin', b.dataset.skin === 'base' ? null : b.dataset.skin);
+      show();
+    }));
+    themeSwitch.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      keepInAddress('theme', root.dataset.theme);
+      show();
+    });
+    document.addEventListener('themechange', show);
+    show();
+  }
+</script>

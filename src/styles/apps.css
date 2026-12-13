@@ -1,0 +1,78 @@
+      :root { --ok-c: #25b56a; --rope: var(--accent-line); }
+      .era { margin-top: 24px; }
+      .era + section { margin-bottom: 72px; }
+
+      /* ---------- the app object ---------- */
+      .o {
+        position: relative; display: block; aspect-ratio: 1;
+        --pa: var(--paper); --pb: var(--accent); --pc: var(--hot); --pd: var(--deep); --pe: var(--paper-ink);
+        --pk: #0b0a22; --ok: var(--ok-c); --ln: var(--line); --ol: none;
+        filter: drop-shadow(0 14px 16px var(--shadow));
+      }
+      .o svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .sym { stroke: var(--ol); stroke-width: 3; stroke-linejoin: round; }
+      .ln { fill: none; stroke: var(--ln); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .st { font-family: var(--display); font-weight: var(--display-weight); stroke: none; }
+      /* pencil outline: nothing painted yet */
+      .o-ghost { --pa: transparent; --pb: transparent; --pc: transparent; --pd: transparent; --pe: transparent; --pk: transparent; --ok: transparent; --ln: transparent; --ol: var(--accent-line); stroke-dasharray: 5 5; }
+      .o--dev, .o--plan { filter: none; }
+      .o--dev .o-paint { clip-path: polygon(0 0, 68% 0, 36% 100%, 0 100%); filter: drop-shadow(0 14px 16px var(--shadow)); }
+      .o--old { filter: saturate(.12) brightness(.92) drop-shadow(0 10px 12px var(--shadow)); opacity: .8; }
+
+      .lbl { display: inline-flex; align-items: center; gap: 8px; }
+      .tag--plan { background: none; color: var(--accent-line); border: 2px dashed currentColor; }
+
+      /* ---------- D: rope web ---------- */
+      .web { position: relative; max-width: 1280px; margin: 32px auto 0; aspect-ratio: 1200 / 900; container-type: inline-size; }
+      .ropes { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+      .rope path { stroke: var(--rope); stroke-width: 11; stroke-linecap: round; }
+      .rope .twist { stroke: rgb(0 0 0 / .28); stroke-width: 11; stroke-linecap: butt; }
+      .rope-plan { stroke: var(--rope); stroke-width: 3; stroke-dasharray: 9 8; }
+      .rope--cut path { stroke-linecap: butt; opacity: .55; }
+      .rope-old { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .6; }
+      .knot { fill: var(--rope); stroke: rgb(0 0 0 / .28); stroke-width: 4; }
+      .node { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -50%); }
+      .node:hover, .node:focus-within { z-index: 6; }
+      .node-link { display: flex; flex-direction: column; align-items: center; width: 100%; text-decoration: none; }
+      .node .o { width: 100%; transform: rotate(var(--rot)); transition: transform .25s; }
+      .node:hover .o, .node:focus-within .o { transform: rotate(0deg) translateY(-6px); }
+      .node .tag { margin-top: -6px; position: relative; z-index: 2; font-size: max(11px, 1.15cqw); }
+      .node--dev .tag, .node--plan .tag { background: none; color: var(--accent-line); border: 2px dashed currentColor; }
+
+      /* status marks, drawn in the page's own style */
+      .mark { width: 1.25em; height: 1.25em; flex: none; }
+      .mk-fill { fill: var(--ok-c); }
+      .mk-tick { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .mk-half { fill: currentColor; }
+      .mk-ring { fill: none; stroke: currentColor; stroke-width: 2.5; }
+      .mk-ring--dash { stroke-dasharray: 4 3.5; }
+
+      /* the facts card: a paper tag that drops out from under the name */
+      .facts {
+        position: absolute; top: calc(100% + 4px); left: 50%; z-index: 5;
+        display: grid; gap: 5px; padding: 12px 16px 11px; min-width: 164px;
+        font-size: 13px; line-height: 1.2; white-space: nowrap; text-decoration: none;
+        background: var(--paper); color: var(--paper-ink); box-shadow: 0 12px 18px var(--shadow);
+        transform: translate(-50%, -10px) rotate(-2deg); opacity: 0; pointer-events: none;
+        transition: opacity .18s, transform .18s;
+      }
+      .node:nth-of-type(even) .facts { transform: translate(-50%, -10px) rotate(2deg); }
+      .node:hover .facts, .node:focus-within .facts { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) rotate(-2deg); }
+      .node:nth-of-type(even):hover .facts, .node:nth-of-type(even):focus-within .facts { transform: translate(-50%, 0) rotate(2deg); }
+      .facts b { font-size: 16px; margin-bottom: 2px; }
+      .facts span { display: flex; align-items: center; gap: 8px; }
+      .facts svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .facts-ok svg { stroke: var(--ok-c); stroke-width: 3.4; }
+      @media (prefers-reduced-motion: reduce) { .facts, .node .o { transition: none; } }
+
+      .node--old .tag { background: color-mix(in srgb, var(--ink) 22%, transparent); color: var(--ink); }
+
+      @media (max-width: 900px) {
+        .web { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; padding: 0 20px; }
+        .ropes { display: none; }
+        .node { position: static; transform: none; width: auto !important; }
+        .node .o { max-width: 170px; }
+        .node .tag { font-size: 13px; white-space: normal; text-align: center; }
+        /* no hover on phones: the facts are always shown under each app */
+        .facts, .node:nth-of-type(n) .facts { position: static; opacity: 1; pointer-events: auto; transform: none; margin-top: 8px; min-width: 0; padding: 9px 12px 8px; font-size: 12px; box-shadow: none; }
+      }

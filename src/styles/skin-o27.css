@@ -1,0 +1,76 @@
+/* Obrok 27 beyond colours. KISSJ's stylesObrok27.css cuts every button and card as a slightly crooked
+   quadrilateral, drops round corners and shadows, turns buttons orange with dark text, and closes the
+   page between two stepped bands ("hradby"): the header and the footer, with a drawn tag standing on
+   the footer wall. The polygons below are the ones KISSJ uses. */
+:root[data-skin='o27'] {
+  --hot-ink: #15133f;
+  --mascot: none; /* KISSJ replaced the ghost with the tag on the footer wall */
+  --pill: 0;
+  --cut-a: polygon(3px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 3px));
+  --cut-b: polygon(0 2px, calc(100% - 3px) 0, 100% calc(100% - 2px), 2px 100%);
+  --cut-mini: polygon(2px 0, 100% 1px, calc(100% - 1px) 100%, 0 calc(100% - 2px));
+  --card-a: polygon(6px 0, 100% 4px, calc(100% - 3px) calc(100% - 7px), 0 100%);
+  --card-b: polygon(0 5px, calc(100% - 7px) 0, 100% 100%, 4px calc(100% - 3px));
+  --card-c: polygon(5px 3px, 100% 0, calc(100% - 6px) 100%, 0 calc(100% - 4px));
+}
+
+/* ---------- buttons and caption tags ---------- */
+:root[data-skin='o27'] :is(.hero-cta, .tag, .contact-cta, .mail-btn) { border-radius: 0; clip-path: var(--cut-a); }
+:root[data-skin='o27'] :is(.skins button:nth-of-type(even) .tag, .obj:nth-child(even) .tag, .node:nth-of-type(even) .tag) { clip-path: var(--cut-b); }
+/* a dashed frame would lose its corners under a cut, so the "not yet" tags stay plain rectangles */
+:root[data-skin='o27'] :is(.tag--plan, .node--dev .tag, .node--plan .tag, .ghost .tag) { clip-path: none; }
+:root[data-skin='o27'] .yrs i { border-radius: 0; box-shadow: none; clip-path: var(--cut-mini); }
+
+:root[data-skin='o27'] .hero-cta { transition: transform .3s cubic-bezier(.25, .8, .25, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-skin='o27'] .hero-cta:hover { transform: scale(1.06) rotate(-2deg); }
+}
+
+/* ---------- panels instead of pebbles ---------- */
+:root[data-skin='o27'] .stats li { border-radius: 0; box-shadow: none; clip-path: var(--card-a); }
+:root[data-skin='o27'] .stats li:nth-child(2n) { clip-path: var(--card-b); }
+:root[data-skin='o27'] .stats li:nth-child(3n) { clip-path: var(--card-c); }
+/* the cut sits on a layer behind the logo, so the dashed "registration open" ring is not cut away */
+:root[data-skin='o27'] .evt { border-radius: 0; background: none; box-shadow: none; }
+:root[data-skin='o27'] .evt::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; clip-path: var(--card-a); }
+:root[data-skin='o27'] .ed:nth-child(even) .evt::before { clip-path: var(--card-b); }
+:root[data-skin='o27'] .series:nth-child(even) .ed--last .evt::before { clip-path: var(--card-c); }
+:root[data-skin='o27'] .ghost::before { border-radius: 0; box-shadow: none; clip-path: var(--card-a); }
+:root[data-skin='o27'] .ghost:nth-child(even)::before { clip-path: var(--card-b); }
+
+/* ---------- hradby: stepped header band, stepped footer band, stepped section lines ---------- */
+:root[data-skin='o27'] .top { position: relative; isolation: isolate; padding-bottom: 66px; margin-bottom: 36px; }
+:root[data-skin='o27'] .top::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw);
+  background: var(--deep);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), 63% calc(100% - 19px), calc(63% - 3px) 100%, 0 calc(100% - 2px));
+}
+:root[data-skin='o27'] .era:not(.era--next)::after {
+  height: 20px; border-radius: 0;
+  clip-path: polygon(0 14px, calc(63% - 3px) 13px, 63% 0, 100% 2px, 100% 7px, calc(63% + 5px) 5px, calc(63% + 2px) 19px, 0 20px);
+}
+:root[data-skin='o27'] .foot { position: relative; isolation: isolate; margin-top: 104px; padding-top: 66px; }
+:root[data-skin='o27'] .foot::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: var(--deep);
+  clip-path: polygon(0 22px, 42% 20px, calc(42% + 2px) 0, 100% 3px, 100% 100%, 0 100%);
+}
+:root[data-skin='o27'] .tag-slot { display: block; }
+@media (max-width: 900px) {
+  :root[data-skin='o27'] .top { padding-bottom: 52px; }
+  :root[data-skin='o27'] .foot { margin-top: 84px; }
+}
+
+/* finished-feature chips and the staging tapes take the same crooked cuts */
+:root[data-skin='o27'] .chip-art { border-radius: 0; box-shadow: none; clip-path: var(--card-a); }
+:root[data-skin='o27'] .chip:nth-child(even) .chip-art { clip-path: var(--card-b); }
+:root[data-skin='o27'] .chip:nth-child(even) .tag { clip-path: var(--cut-b); }
+:root[data-skin='o27'] .win-bar span { border-radius: 0; }
+:root[data-skin='o27'] .skins .screen { box-shadow: none; }
+:root[data-skin='o27'] .skins .screen-bar { background: var(--dark); }
+
+/* the heavier Obrok type needs a size down to keep the header hint on one line next to the light/dark switch */
+:root[data-skin='o27'] .skins-hint { font-size: 13px; }
+/* the footer stands on the wall, like the header: it takes the header's colours on both sides */
+:root[data-skin='o27'] .foot { color: var(--top-ink); }
+:root[data-skin='o27'] .foot .tag { background: var(--top-accent); color: var(--dark); }

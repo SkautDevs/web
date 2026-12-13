@@ -1,0 +1,342 @@
+/* Shared base: fonts, event skins, header, caption tags. */
+@font-face { font-family: 'montserrat-obrok'; src: url('/assets/o27/Montserrat-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'themix'; src: url('/assets/o27/TheMixC5-4_SemiLight.otf') format('opentype'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'themix'; src: url('/assets/fonts/TheMixLT-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'skautbold'; src: url('/assets/fonts/SkautBold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'seatren'; src: url('/assets/fonts/seatren.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'luciao'; src: url('/assets/fonts/luciaosans-regular.otf') format('opentype'); font-display: swap; }
+
+/* Every skin has a light and a dark side, in the colours and artwork KISSJ itself uses for that event
+   (public/styles.css and public/eventSpecificCss/ in the kissj repo). `data-theme` on <html> picks the side;
+   the script in index.astro sets it from ?theme= or from the visitor's system setting.
+   The things on the table stay paper-white on both sides: they are objects, not screens. */
+:root, :root[data-skin='base'] {
+  /* neutral, light: KISSJ with no event — white, light mosaic, blue and terracotta, Junák fonts */
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-image: url('/assets/mozaika_light.svg');
+  --ink: #172983;
+  --accent: #255c9e;
+  --accent-ink: #ffffff;
+  --hot: #b85637;
+  --hot-ink: #ffffff; /* text on --hot */
+  --deep: #294885;
+  --deep-ink: #ffffff; /* text and drawn lines on --deep */
+  --dark: #172983;
+  --paper: #ffffff;
+  --paper-ink: #172983;
+  --shadow: rgb(23 41 131 / .3);
+  --line: #255c9e; /* drawn outlines on the page background */
+  --accent-line: var(--accent); /* the accent as text or a drawn line on the page background */
+  --top-ink: var(--ink); /* text and big title in the header: differ only where a skin puts a band behind them */
+  --top-accent: var(--accent-line);
+  --display: 'skautbold', sans-serif;
+  --display-weight: 400;
+  --display-spacing: 0.01em;
+  --body: 'themix', sans-serif;
+  --badge-bg: #ffffff;
+  --badge-band: linear-gradient(#4363d8, #4363d8);
+  --badge-band-ist: linear-gradient(#b85637, #b85637);
+  --badge-art: none;
+  --badge-role: #2f3a4a;
+  --badge-edge: #999999;
+  --logo: url('/SKAUT_logo.svg');
+  --mascot: none;
+}
+
+:root[data-skin='base'][data-theme='dark'] {
+  /* neutral, dark: navy, dark mosaic, the official Junák yellow as accent */
+  color-scheme: dark;
+  --bg: #0b1426;
+  --bg-image: url('/assets/mozaika_dark.svg');
+  --ink: #e8eef5;
+  --accent: #f9b200;
+  --accent-ink: #172983;
+  --deep-ink: #f9b200;
+  --dark: #0b1426;
+  --shadow: rgb(0 0 0 / .55);
+  --line: #bdd4df;
+}
+
+:root[data-skin='o27'] {
+  /* Obrok 27, light: pale grey, dark header wall, purple and orange; the lime stays on the wall */
+  --bg: #f1f1f4;
+  --bg-image: none;
+  --ink: #15133f;
+  --accent: #4d2f90;
+  --accent-ink: #ffffff;
+  --hot: #ff5733;
+  --deep: #15133f;
+  --deep-ink: #e0ff00;
+  --dark: #15133f;
+  --paper: #ffffff;
+  --paper-ink: #15133f;
+  --shadow: rgb(21 19 63 / .28);
+  --line: #15133f;
+  --top-ink: #ffffff;
+  --top-accent: #e0ff00;
+  --display: 'montserrat-obrok', sans-serif;
+  --display-weight: 800;
+  --display-spacing: 0;
+  --body: 'themix', sans-serif;
+  --badge-bg: #c2ea3a;
+  --badge-band: url('/assets/o27/nameStripe.png');
+  --badge-band-ist: url('/assets/o27/nameStripe.png');
+  --badge-art: url('/assets/o27/ghostBadge.png');
+  --badge-role: #6122eb;
+  --badge-edge: transparent;
+  --logo: url('/assets/o27/O27_logo_full_d_3464.png');
+  --mascot: url('/assets/o27/ghostLime.png');
+}
+
+:root[data-skin='o27'][data-theme='dark'] {
+  /* Obrok 27, dark: deep navy, purple walls, lime */
+  color-scheme: dark;
+  --bg: #15133f;
+  --ink: #ffffff;
+  --accent: #e0ff00;
+  --accent-ink: #15133f;
+  --deep: #4d2f90;
+  --shadow: rgb(0 0 0 / .45);
+  --line: #ffffff;
+}
+
+:root[data-skin='n27'] {
+  /* Navigamus 27, light: pale grey with the tone-on-tone arm pattern, deep purple and red */
+  --bg: #f0f0f0;
+  --bg-image: url('/assets/n27/patternLight.png');
+  --ink: #1b0e44;
+  --accent: #c92039;
+  --accent-ink: #ffffff;
+  --hot: #2b1977;
+  --deep: #1b0e44;
+  --deep-ink: #ffffff;
+  --dark: #1b0e44;
+  --paper: #ffffff;
+  --paper-ink: #1b0e44;
+  --shadow: rgb(27 14 68 / .28);
+  --line: #1b0e44;
+  --display: 'seatren', sans-serif;
+  --display-weight: 400;
+  --display-spacing: 0.05em;
+  --body: 'luciao', sans-serif;
+  --badge-bg: #ffffff;
+  --badge-band: url('/assets/n27/badgeBandPurple.png');
+  --badge-band-ist: url('/assets/n27/badgeBandRed.png');
+  --badge-art: url('/assets/n27/badgeTentacle.png');
+  --badge-role: #c92039;
+  --badge-edge: #999999;
+  --logo: url('/assets/logos/logo_navigamus27_color.png');
+  --mascot: url('/assets/n27/tentacle.png');
+}
+
+:root[data-skin='n27'][data-theme='dark'] {
+  /* Navigamus 27, dark: deep purple with the dark arm pattern, pink and red */
+  color-scheme: dark;
+  --bg: #1b0e44;
+  --bg-image: url('/assets/n27/patternDark.png');
+  --ink: #ffffff;
+  --accent: #ee5570;
+  --hot: #c92039;
+  --deep: #2b1977;
+  --shadow: rgb(0 0 0 / .45);
+  --line: #ffffff;
+}
+
+:root[data-skin='cej26'] {
+  /* CEJ 2026, light: cream monogram pattern, brick red, olive */
+  --bg: #fcf5d9;
+  --bg-image: url('/assets/cej26/pattern_tile.png');
+  --bg-size: 246px;
+  --ink: #3a1f14;
+  --accent: #8e2923;
+  --accent-ink: #ffffff;
+  --hot: #556910;
+  --deep: #3f4d0c;
+  --deep-ink: #fcf5d9;
+  --dark: #2c1a10;
+  --paper: #ffffff;
+  --paper-ink: #2c1a10;
+  --shadow: rgb(84 52 12 / .32);
+  --line: #3a1f14;
+  --badge-band: linear-gradient(#8e2923, #8e2923);
+  --badge-band-ist: linear-gradient(#556910, #556910);
+  --badge-role: #556910;
+  --logo: url('/assets/logos/logo_cej26_color_transparent_176.png');
+}
+
+:root[data-skin='cej26'][data-theme='dark'] {
+  /* CEJ 2026, dark: KISSJ's charcoal monogram pattern, same brick red and olive. KISSJ also writes in the brick
+     red there; on this page the big title and the drawn lines take the cream instead, to stay readable. */
+  color-scheme: dark;
+  --bg: #1b1b17;
+  --bg-image: url('/assets/cej26/pattern_dark.png');
+  --bg-size: 596px;
+  --ink: #f3ebcc;
+  --accent-line: #fcf5d9;
+  --shadow: rgb(0 0 0 / .55);
+  --line: #f3ebcc;
+}
+
+/* Shapes follow the Junák graphic manual, chapter 7 "Tvarosloví": rounded, organically irregular
+   solid forms ("šišoid" — think potato, pebble, snowball), no sharp or strictly geometric cuts. */
+:root {
+  --pill: 15px 19px 14px 21px / 17px 13px 19px 14px;
+  --blob-1: 62% 38% 53% 47% / 54% 47% 53% 46%;
+  --blob-2: 41% 59% 43% 57% / 58% 41% 59% 42%;
+  --blob-3: 55% 45% 39% 61% / 43% 56% 44% 57%;
+  --blob-4: 39% 61% 56% 44% / 50% 39% 61% 50%;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg) var(--bg-image); background-size: var(--bg-size, 520px); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 300;
+  overflow-x: clip;
+  transition: color .3s;
+}
+
+a { color: inherit; }
+
+.display {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-spacing);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ---------- header ---------- */
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 32px 40px;
+  color: var(--top-ink);
+}
+
+.top h1 {
+  margin: 0;
+  font-size: clamp(64px, 13vw, 168px);
+  color: var(--top-accent);
+}
+
+.top p {
+  margin: 6px 0 0;
+  font-size: clamp(16px, 2vw, 22px);
+  opacity: .85;
+}
+
+.skins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 250px));
+  gap: 18px 22px;
+  padding-bottom: 6px;
+}
+
+.skins-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.skins-hint { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--top-accent); }
+.skins-hint svg { flex: none; width: 34px; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+.skins button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform .22s;
+}
+.skins button:nth-of-type(even) { transform: rotate(2deg); }
+.skins .screen { display: block; width: 100%; background: var(--paper); box-shadow: 0 12px 18px var(--shadow); outline: 0 solid var(--top-accent); transition: outline-width .15s; }
+.skins .screen-bar { display: flex; gap: 5px; padding: 6px 8px; background: var(--deep); }
+.skins .screen-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / .55); }
+.skins img { display: block; width: 100%; height: auto; }
+/* each screen holds both screenshots; the one for the other side stays hidden (and, being lazy, unloaded) */
+.skins .shot--dark, :root[data-theme='dark'] .skins .shot--light { display: none; }
+:root[data-theme='dark'] .skins .shot--dark { display: block; }
+/* behind a dark screenshot the screen is that page's own dark colour, not paper: a tilted edge would show paper as a white hairline */
+:root[data-theme='dark'] .skins .screen { background: var(--shot-dark, var(--dark)); }
+.skins .tag { position: relative; margin-top: -12px; padding: 5px 11px 4px; font-size: 12px; background: var(--paper); color: var(--paper-ink); }
+.skins button[aria-pressed='true'] { transform: rotate(0deg) scale(1.04); z-index: 1; }
+.skins button[aria-pressed='true'] .screen { outline-width: 5px; }
+.skins button[aria-pressed='true'] .tag { background: var(--accent); color: var(--accent-ink); }
+.skins button:hover { transform: rotate(0deg) translateY(-5px) scale(1.04); z-index: 2; }
+.skins button:focus-visible { outline: 3px solid var(--top-ink); outline-offset: 6px; }
+
+/* light / dark switch: a sun and a moon, the lit one sits on a pebble */
+.skins .theme { flex: none; flex-direction: row; gap: 2px; padding: 4px; transform: none; background: var(--paper); border-radius: var(--pill); box-shadow: 0 6px 10px var(--shadow); }
+.skins .theme:hover { transform: translateY(-2px) scale(1.05); }
+.theme span { display: grid; place-items: center; width: 34px; height: 30px; color: var(--paper-ink); border-radius: var(--blob-2); transition: background .2s, color .2s; }
+.theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme='light'] .theme .sun, :root[data-theme='dark'] .theme .moon { background: var(--accent); color: var(--accent-ink); }
+@media (max-width: 900px) { .skins { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 14px 12px; } .skins-hint { font-size: 13px; } }
+
+/* ---------- caption tag (the only text on an object) ---------- */
+.tag {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-spacing);
+  text-transform: uppercase;
+  font-size: 14px;
+  line-height: 1.15;
+  padding: 7px 14px 6px;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: var(--pill);
+  white-space: nowrap;
+}
+
+.tag--hot { background: var(--hot); color: var(--hot-ink); }
+
+/* ---------- now / next divider ---------- */
+.era {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  font-size: clamp(28px, 5vw, 56px);
+}
+
+.era::after {
+  content: '';
+  flex: 1;
+  height: 7px;
+  background: currentColor;
+  border-radius: 99px 40px 99px 60px / 4px 7px 3px 7px;
+}
+
+.era--next { color: var(--accent-line); }
+.era--next::after {
+  height: 0;
+  background: none;
+  border-radius: 0;
+  border-top: 5px dotted currentColor;
+}
+
+.foot-note {
+  margin: 0;
+  padding: 40px 32px 56px;
+  font-size: 14px;
+  text-align: center;
+  opacity: .75;
+}
+.foot-note a { color: inherit; text-underline-offset: 3px; }
+.foot-note a:hover, .foot-note a:focus-visible { text-decoration-thickness: 2px; }

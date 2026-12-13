@@ -1,0 +1,187 @@
+---
+// "Gear on the table": KISSJ features shown as the objects one registration leaves behind.
+// The QR codes are decorative patterns, not scannable codes.
+function qr(seed: number, n = 21) {
+  let s = seed;
+  const rnd = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  const cells: [number, number][] = [];
+  const finder = (r: number, c: number) =>
+    [[0, 0], [0, n - 7], [n - 7, 0]].some(([fr, fc]) => r >= fr - 1 && r < fr + 8 && c >= fc - 1 && c < fc + 8);
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!finder(r, c) && rnd() > 0.52) cells.push([r, c]);
+  return { n, cells, finders: [[0, 0], [0, n - 7], [n - 7, 0]] };
+}
+const qrPay = qr(27);
+const qrGate = qr(1042);
+
+const rows = [
+  ['1042', 'Kačka', 'vege', 'ořechy', 'B4'],
+  ['1043', 'Bobr', 'vše', '—', 'B4'],
+  ['1044', 'Šíp', 'bez lepku', '—', 'B5'],
+  ['1045', 'Jiskra', 'vše', 'pyl', 'B5'],
+  ['1046', 'Rys', 'vegan', '—', 'C1'],
+  ['1047', 'Vydra', 'vše', 'laktóza', 'C1'],
+];
+---
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="qr-pay" viewBox={`-1 -1 ${qrPay.n + 2} ${qrPay.n + 2}`}>
+          {qrPay.cells.map(([r, c]) => <rect x={c} y={r} width="1" height="1" />)}
+          {qrPay.finders.map(([r, c]) => (
+            <g>
+              <path d={`M${c} ${r}h7v7h-7z M${c + 1} ${r + 1}v5h5v-5z`} fill-rule="evenodd" />
+              <rect x={c + 2} y={r + 2} width="3" height="3" />
+            </g>
+          ))}
+        </symbol>
+        <symbol id="qr-gate" viewBox={`-1 -1 ${qrGate.n + 2} ${qrGate.n + 2}`}>
+          {qrGate.cells.map(([r, c]) => <rect x={c} y={r} width="1" height="1" />)}
+          {qrGate.finders.map(([r, c]) => (
+            <g>
+              <path d={`M${c} ${r}h7v7h-7z M${c + 1} ${r + 1}v5h5v-5z`} fill-rule="evenodd" />
+              <rect x={c + 2} y={r + 2} width="3" height="3" />
+            </g>
+          ))}
+        </symbol>
+      </defs>
+    </svg>
+      <section class="table" aria-label="Co KISSJ umí dnes">
+        <!-- sign-in without a password: skautIS first, a link by e-mail as the second way -->
+        <figure class="obj mail">
+          <div class="mail-card">
+            <div class="mail-bar"><i></i><i></i><i></i></div>
+            <div class="mail-from"><b>K</b><span>KISSJ<br /><small>Přihlášení</small></span></div>
+            <!-- the lily is the special glyph of the SKAUT Bold font (graphic manual, chapter 6.5), typed as "¬" -->
+            <div class="mail-btn display"><span class="lily" aria-hidden="true">¬</span>Přes skautIS</div>
+            <div class="mail-alt">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11h38v26H5zM5 13l19 14 19-14" /></svg>
+              nebo odkazem z mailu
+            </div>
+          </div>
+          <div class="sticker sticker--cs display">CS</div>
+          <div class="sticker sticker--sk display">SK</div>
+          <div class="sticker sticker--en display">EN</div>
+          <figcaption class="tag">Žádná hesla</figcaption>
+        </figure>
+
+        <!-- one-click approval -->
+        <figure class="obj form">
+          <div class="form-paper">
+            <div class="form-logo"></div>
+            <div class="form-roles"><span class="on">Družina</span><span>Servisák</span><span>Oddíl</span><span>Host</span></div>
+            <div class="form-lines"><i style="width:72%"></i><i style="width:54%"></i><i style="width:83%"></i><i style="width:40%"></i></div>
+            <div class="stamp display" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-21" /></svg>
+              Schváleno
+            </div>
+          </div>
+          <figcaption class="tag tag--hot">Schválení na klik</figcaption>
+        </figure>
+
+        <!-- payments -->
+        <figure class="obj slip">
+          <div class="slip-paper">
+            <div class="slip-amount display">2 400 Kč</div>
+            <dl><dt>VS</dt><dd>2700001042</dd><dt>Účet</dt><dd>2300 111 222 / 2010</dd></dl>
+            <svg class="qr"><use href="#qr-pay" /></svg>
+            <div class="slip-paid display">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 25l9 9 19-21" /></svg>
+              Spárováno
+            </div>
+          </div>
+          <figcaption class="tag">QR platba, páruje se sama</figcaption>
+        </figure>
+
+        <!-- name badges, one per role -->
+        <figure class="obj badges">
+          <div class="badge-row">
+            {[
+              { role: 'Účastník', nick: 'Kačka', full: 'Kateřina Nováková', id: '1042', food: 'vege', cls: 'pp' },
+              { role: 'Servisák', nick: 'Bobr', full: 'Jan Dvořák', id: '0311', food: 'vše', cls: 'ist' },
+              { role: 'Host', nick: 'Sova', full: 'Eva Malá', id: '2005', food: 'vegan', cls: 'guest' },
+            ].map((b) => (
+              <div class={`badge badge--${b.cls}`}>
+                <svg class="lanyard" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path d="M14 0L50 112L86 0" /></svg>
+                <div class="badge-card">
+                  <div class="badge-role">{b.role}</div>
+                  <div class="badge-title"></div>
+                  <div class="badge-top"><div class="badge-logo"></div><div class="badge-photo"></div></div>
+                  <div class="badge-band"><b>{b.nick}</b><span>{b.full}</span></div>
+                  <div class="badge-info"><div><small>ID</small>{b.id}</div><div><small>Strava</small>{b.food}</div></div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <figcaption class="tag">Jmenovky pro každou roli</figcaption>
+        </figure>
+
+        <!-- exports -->
+        <figure class="obj export">
+          <div class="export-tabs display"><span>Zdraví</span><span>Logistika</span><span>Vše</span></div>
+          <div class="export-paper">
+            <table>
+              <thead><tr><th>ID</th><th>Přezdívka</th><th>Strava</th><th>Alergie</th><th>Stan</th></tr></thead>
+              <tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+          <figcaption class="tag tag--hot">Exporty na klik</figcaption>
+        </figure>
+
+        <!-- gate check-in -->
+        <figure class="obj gate">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="gate-ok"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 25l9 9 19-21" /></svg></div>
+              <div class="gate-name display">Kačka</div>
+              <svg class="qr"><use href="#qr-gate" /></svg>
+            </div>
+          </div>
+          <figcaption class="tag">Odbavení u brány</figcaption>
+        </figure>
+        <!-- staging: a full copy to rehearse on before going live -->
+        <figure class="obj stage">
+          <div class="stage-pair">
+            {[
+              { cls: 'try', url: 'staging.kissj.net', tape: 'Nanečisto' },
+              { cls: 'live', url: 'kissj.net', tape: 'Naostro' },
+            ].map((w, i) => (
+              <>
+                {i === 1 && <svg class="stage-arrow" viewBox="0 0 80 48" aria-hidden="true"><path d="M4 24h68M52 6l20 18-20 18" /></svg>}
+                <div class={`win win--${w.cls}`}>
+                  <div class="win-bar"><i></i><i></i><i></i><span>{w.url}</span></div>
+                  <div class="win-body">
+                    <div class="form-logo"></div>
+                    <div class="form-lines"><i style="width:70%"></i><i style="width:48%"></i><i style="width:82%"></i></div>
+                  </div>
+                  <div class="win-tape display">{w.tape}</div>
+                </div>
+              </>
+            ))}
+          </div>
+          <figcaption class="tag tag--hot">Celé KISSJ na zkoušku</figcaption>
+        </figure>
+        <!-- programme: sections, capacity, sign-up, one slot for everybody -->
+        <figure class="obj prog">
+          <div class="prog-sheet">
+            <div class="prog-head"><div class="form-logo"></div><div class="form-roles"><span>Pá</span><span class="on">So</span><span>Ne</span></div></div>
+            <div class="prog-grid">
+              {[
+                { t: '9:00', slots: [{ c: 'a', w: 2, n: '18/20', on: true }, { c: 'full', w: 1, n: 'plno' }] },
+                { t: '11:00', slots: [{ c: 'c', w: 1, n: '7/30' }, { c: 'b', w: 2, n: '12/15', on: true }] },
+                { t: '14:00', slots: [{ c: 'c', w: 3, n: 'všichni', on: true }] },
+              ].map((r) => (
+                <>
+                  <time>{r.t}</time>
+                  {r.slots.map((s) => (
+                    <div class={`slot slot--${s.c}`} style={`grid-column: span ${s.w}`}>
+                      <i></i>
+                      <small>{s.n}</small>
+                      {s.on && <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 25l9 9 19-21" /></svg>}
+                    </div>
+                  ))}
+                </>
+              ))}
+            </div>
+          </div>
+          <figcaption class="tag">Program se zápisem</figcaption>
+        </figure>
+      </section>

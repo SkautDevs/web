@@ -1,0 +1,9 @@
+---
+// One app drawn as its signature object. The stage decides the finish:
+// live = fully painted, dev = half painted over a pencil outline, plan = pencil outline only, old = faded.
+const { id, stage = 'live' } = Astro.props;
+---
+<span class={`o o--${stage}`} aria-hidden="true">
+  {(stage === 'dev' || stage === 'plan') && <svg class="o-ghost" viewBox="0 0 200 200"><use href={`#app-${id}`} /></svg>}
+  {stage !== 'plan' && <svg class="o-paint" viewBox="0 0 200 200"><use href={`#app-${id}`} /></svg>}
+</span>

@@ -1,0 +1,24 @@
+/* Navigamus 27 beyond colours. Where Obrok 27 draws its stepped wall ("hradba"), Navigamus draws the wave
+   from its manual: the section lines are waves, and the page closes on a purple band with a wavy top edge,
+   as the footer does in KISSJ's stylesNavigamus27.css (waveBand.svg is KISSJ's waveDark.svg).
+   The tiles are masks: only their shape counts, the colour comes from the element. */
+:root[data-skin='n27'] .era::after {
+  height: 24px; border: 0; border-radius: 0;
+  background: currentColor;
+  -webkit-mask: url('/assets/n27/waveLine.svg') left center / 96px 24px repeat-x;
+  mask: url('/assets/n27/waveLine.svg') left center / 96px 24px repeat-x;
+}
+/* "not yet" stays dotted, the dots ride the same wave */
+:root[data-skin='n27'] .era--next::after {
+  -webkit-mask-image: url('/assets/n27/waveDots.svg');
+  mask-image: url('/assets/n27/waveDots.svg');
+}
+
+:root[data-skin='n27'] .foot { position: relative; isolation: isolate; margin-top: 72px; padding-top: 70px; color: #f0f0f0; }
+:root[data-skin='n27'] .foot::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: var(--deep);
+  /* first layer cuts the wave strip, second keeps everything below it (1px overlap, so no seam shows) */
+  -webkit-mask: url('/assets/n27/waveBand.svg') left top / 180px 26px repeat-x, linear-gradient(#000, #000) left 25px / 100% calc(100% - 25px) no-repeat;
+  mask: url('/assets/n27/waveBand.svg') left top / 180px 26px repeat-x, linear-gradient(#000, #000) left 25px / 100% calc(100% - 25px) no-repeat;
+}

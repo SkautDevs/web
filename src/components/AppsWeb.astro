@@ -1,0 +1,193 @@
+---
+// The other apps, in the language of the feature section: objects on a table, tied to KISSJ by rope.
+// A full rope is a working connection, a rope that ends in a pencil line is being tied.
+// Repo facts were read from the SkautDevs GitHub org on 2026-12-10.
+import AppObj from './AppObj.astro';
+
+const gh = (repo: string) => `https://github.com/SkautDevs/${repo}`;
+const issue = (n: number) => `${gh('kissj')}/issues/${n}`;
+
+// stage: live = "žije", dev = "staví se", plan = "v plánu" (no app is planned-only right now).
+// `url` is where the app runs (or its repo when it has no public address), `more` is where the facts card leads.
+const apps = [
+  { id: 'kissj', name: 'KISSJ', what: 'registrace', stage: 'live', url: 'https://kissj.net', more: gh('kissj') },
+  { id: 'entry', name: 'Entry', what: 'brána', stage: 'live', url: 'https://entry.skauting.cz/', more: gh('entry-kissj') },
+  { id: 'event', name: 'EventApp', what: 'program v kapse', stage: 'dev', url: 'https://event.skauting.cz/', more: gh('eventApp') },
+  // being built, but with no public repo yet: both link to the KISSJ issue that tracks their connection
+  { id: 'ist', name: 'IST koordinace', what: 'služby a směny servis týmu', stage: 'dev', url: issue(375), more: issue(375), issue: 375 },
+  { id: 'safety', name: 'Safety', what: 'ochranka a zdravotníci', stage: 'dev', url: issue(379), more: issue(379), issue: 379 },
+  { id: 'sfh', name: 'SFH app', what: 'Safe from Harm: hra o bezpečí', stage: 'live', url: 'https://skautdevs.github.io/sfh-velke-akce/', more: gh('sfh-velke-akce') },
+  { id: 'korbo', name: 'Korbo kartičky', what: 'tisk aktivit', stage: 'live', url: gh('korbo-activities'), more: gh('korbo-activities') },
+];
+
+// Snapshot read from the GitHub API on 2026-12-11 (default branch of each public repo): number of commits,
+// day of the last push, and the newest workflow run. The real page reads the same fields when the site is built.
+// `ok` is set only when that run passed; a failed run shows nothing (EventApp's FTP deploy failed on 2026-12-05,
+// its CI run passed).
+const facts: Record<string, { commits: number; pushed: string; ok?: string }> = {
+  // kissj commits: also shown in the numbers row (Stats.astro); keep the two equal
+  kissj: { commits: 1537, pushed: '2026-12-10', ok: 'nasazeno' },
+  entry: { commits: 61, pushed: '2026-12-10' },
+  event: { commits: 148, pushed: '2026-12-05', ok: 'testy prošly' },
+  sfh: { commits: 25, pushed: '2026-11-22', ok: 'nasazeno' },
+  korbo: { commits: 6, pushed: '2026-09-11' },
+};
+const day = (iso: string) => iso.split('-').reverse().map(Number).join('. ');
+const num = (n: number) => n.toLocaleString('cs-CZ').replace(/\u00a0/g, ' ');
+const stateName: Record<string, string> = { live: 'Žije', dev: 'Staví se', plan: 'V plánu' };
+const by = Object.fromEntries(apps.map((a) => [a.id, a]));
+
+// where each object lies on the table — centre x %, centre y %, width in cqw, tilt in deg
+const web: [string, number, number, number, number][] = [
+  ['kissj', 50, 40, 22, -3],
+  ['entry', 16, 17, 15, 4],
+  ['event', 84, 17, 15, -5],
+  ['ist', 13, 55, 14, -4],
+  ['safety', 87, 55, 14, 5],
+  ['sfh', 30, 86, 13, 3],
+  ['korbo', 70, 86, 12, -4],
+];
+
+// ropes from KISSJ, in the 1200 × 900 space of the table. `done` = how much of the rope is tied (%).
+const ropes: { to: string; d: string; kind: 'live' | 'dev' | 'plan' | 'cut'; done?: number }[] = [
+  { to: 'entry', d: 'M522 300Q400 300 282 200', kind: 'live' },
+  { to: 'event', d: 'M678 300Q800 300 946 192', kind: 'dev', done: 64 },
+  { to: 'ist', d: 'M520 392Q390 420 236 486', kind: 'dev', done: 28 }, // kissj#375, a short piece tied
+  { to: 'safety', d: 'M680 392Q810 420 966 486', kind: 'dev', done: 28 }, // kissj#379
+  { to: 'sfh', d: 'M556 462Q490 590 420 698', kind: 'dev', done: 55 }, // kissj#406
+  { to: 'korbo', d: 'M644 462Q710 590 790 704', kind: 'live' },
+];
+// the dark twist marks of a rope, drawn only along the tied part
+const twist = (done: number) => Array.from({ length: Math.floor(done / 4) }, () => '1.1 2.9').join(' ') + ' 0 100';
+const start = (d: string) => d.slice(1).split('Q')[0].split(' ').map(Number);
+const end = (d: string) => d.split(' ').slice(-2).map(Number);
+---
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <!-- status marks: full = runs, half = being built, dashed ring = planned -->
+        <symbol id="mark-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" class="mk-fill" /><path d="M6.5 12.5l4 4 7-8.5" class="mk-tick" /></symbol>
+        <symbol id="mark-dev" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" class="mk-half" /><circle cx="12" cy="12" r="9.5" class="mk-ring" /></symbol>
+        <symbol id="mark-plan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" class="mk-ring mk-ring--dash" /></symbol>
+        <symbol id="app-kissj" viewBox="0 0 200 200"><g class="sym">
+          <path d="M66 0h16l18 40 18-40h16l-26 58h-16z" style="fill:var(--pc)" />
+          <rect x="50" y="50" width="100" height="146" rx="5" style="fill:var(--pa)" />
+          <rect x="87" y="58" width="26" height="7" rx="3.5" style="fill:var(--pd)" />
+          <rect x="62" y="76" width="34" height="44" style="fill:var(--pb)" />
+          <rect x="104" y="76" width="34" height="44" style="fill:var(--pd)" />
+          <circle cx="121" cy="92" r="8" style="fill:var(--pa)" /><path d="M107 120c2-16 26-16 28 0z" style="fill:var(--pa)" />
+          <rect x="50" y="130" width="100" height="32" style="fill:var(--pc)" />
+          <rect x="66" y="141" width="68" height="10" style="fill:var(--pa)" />
+          <rect x="64" y="172" width="30" height="9" style="fill:var(--pe)" /><rect x="106" y="172" width="30" height="9" style="fill:var(--pe)" />
+        </g></symbol>
+
+        <symbol id="app-entry" viewBox="0 0 200 200"><g class="sym">
+          <rect x="22" y="78" width="22" height="116" rx="3" style="fill:var(--pd)" />
+          <g transform="rotate(-18 33 92)">
+            <rect x="30" y="82" width="160" height="20" rx="4" style="fill:var(--pa)" />
+            <rect x="56" y="82" width="22" height="20" style="fill:var(--pc)" /><rect x="100" y="82" width="22" height="20" style="fill:var(--pc)" /><rect x="144" y="82" width="22" height="20" style="fill:var(--pc)" />
+          </g>
+          <circle cx="33" cy="92" r="13" style="fill:var(--pb)" />
+          <g transform="rotate(8 124 150)">
+            <rect x="72" y="112" width="104" height="76" rx="4" style="fill:var(--pa)" />
+            <rect x="82" y="122" width="24" height="24" style="fill:var(--pe)" /><rect x="82" y="152" width="10" height="10" style="fill:var(--pe)" /><rect x="96" y="164" width="10" height="10" style="fill:var(--pe)" /><rect x="82" y="168" width="8" height="8" style="fill:var(--pe)" />
+            <circle cx="144" cy="150" r="24" style="fill:var(--ok)" />
+            <path d="M132 150l9 9 16-18" class="ln" />
+          </g>
+        </g></symbol>
+
+        <symbol id="app-event" viewBox="0 0 200 200"><g class="sym">
+          <rect x="52" y="14" width="96" height="180" rx="14" style="fill:var(--pk)" />
+          <rect x="60" y="24" width="80" height="160" rx="6" style="fill:var(--pa)" />
+          <path d="M60 30a6 6 0 0 1 6-6h68a6 6 0 0 1 6 6v20H60z" style="fill:var(--pd)" />
+          <rect x="68" y="60" width="64" height="24" rx="3" style="fill:var(--pb)" />
+          <rect x="68" y="92" width="44" height="24" rx="3" style="fill:var(--pc)" />
+          <rect x="68" y="124" width="64" height="24" rx="3" style="fill:var(--pd)" />
+          <rect x="68" y="156" width="36" height="18" rx="3" style="fill:var(--pb)" />
+          <circle cx="152" cy="34" r="28" style="fill:var(--pc)" />
+          <path d="M152 17c-9 0-13 7-13 15v9l-5 7h36l-5-7v-9c0-8-4-15-13-15z" style="fill:var(--pa)" /><circle cx="152" cy="53" r="4" style="fill:var(--pa)" />
+        </g></symbol>
+
+        <symbol id="app-sfh" viewBox="0 0 200 200"><g class="sym">
+          <g transform="rotate(-14 100 100)"><rect x="52" y="22" width="96" height="134" rx="8" style="fill:var(--pd)" /></g>
+          <g transform="rotate(9 100 100)"><rect x="52" y="22" width="96" height="134" rx="8" style="fill:var(--pc)" /></g>
+          <rect x="52" y="18" width="96" height="134" rx="8" style="fill:var(--pa)" />
+          <path d="M100 34l28 10v22c0 20-14 32-28 38-14-6-28-18-28-38V44z" style="fill:var(--pb)" />
+          <rect x="70" y="118" width="60" height="8" style="fill:var(--pe)" /><rect x="80" y="132" width="40" height="8" style="fill:var(--pe)" />
+          <circle cx="44" cy="172" r="23" style="fill:var(--pc)" /><path d="M36 164l16 16M52 164l-16 16" class="ln" />
+          <circle cx="156" cy="172" r="23" style="fill:var(--ok)" /><path d="M145 172l8 8 14-16" class="ln" />
+        </g></symbol>
+
+
+        <symbol id="app-korbo" viewBox="0 0 200 200"><g class="sym" transform="rotate(-5 100 100)">
+          <rect x="26" y="18" width="148" height="168" style="fill:var(--pa)" />
+          {[[38, 30, 'pb'], [104, 30, 'pc'], [38, 106, 'pd'], [104, 106, 'pb']].map(([x, y, c]) => (
+            <g>
+              <rect x={x} y={y} width="58" height="68" style="fill:var(--pe);fill-opacity:.1" />
+              <rect x={x} y={y} width="58" height="18" style={`fill:var(--${c})`} />
+              <circle cx={Number(x) + 14} cy={Number(y) + 34} r="7" style={`fill:var(--${c})`} />
+              <rect x={Number(x) + 26} y={Number(y) + 30} width="24" height="7" style="fill:var(--pe)" />
+              <rect x={Number(x) + 8} y={Number(y) + 50} width="42" height="6" style="fill:var(--pe)" />
+            </g>
+          ))}
+        </g></symbol>
+
+
+
+        <symbol id="app-ist" viewBox="0 0 200 200"><g class="sym" transform="rotate(-4 100 100)">
+          <rect x="34" y="24" width="132" height="168" rx="12" style="fill:var(--pd)" />
+          <rect x="44" y="38" width="112" height="144" rx="6" style="fill:var(--pa)" />
+          <rect x="74" y="10" width="52" height="32" rx="10" style="fill:var(--pk)" />
+          <circle cx="62" cy="72" r="10" style="fill:var(--pb)" /><rect x="80" y="63" width="36" height="18" rx="6" style="fill:var(--pc)" /><rect x="120" y="63" width="26" height="18" rx="6" style="fill:var(--pd)" />
+          <circle cx="62" cy="108" r="10" style="fill:var(--pc)" /><rect x="80" y="99" width="22" height="18" rx="6" style="fill:var(--pd)" /><rect x="106" y="99" width="40" height="18" rx="6" style="fill:var(--pb)" />
+          <circle cx="62" cy="144" r="10" style="fill:var(--pd)" /><rect x="80" y="135" width="44" height="18" rx="6" style="fill:var(--pb)" /><rect x="128" y="135" width="18" height="18" rx="6" style="fill:var(--pc)" />
+          <rect x="54" y="164" width="56" height="7" rx="3.5" style="fill:var(--pe)" />
+        </g></symbol>
+
+        <symbol id="app-safety" viewBox="0 0 200 200"><g class="sym">
+          <path d="M66 54V38a14 14 0 0 1 14-14h28a14 14 0 0 1 14 14v16h-14V40H80v14z" style="fill:var(--pk)" />
+          <rect x="14" y="50" width="150" height="122" rx="18" style="fill:var(--pc)" />
+          <circle cx="89" cy="111" r="42" style="fill:var(--pa)" />
+          <path d="M79 83h20v18h18v20H99v18H79v-18H61v-20h18z" style="fill:var(--pc)" />
+          <rect x="150" y="56" width="10" height="46" rx="5" style="fill:var(--pk)" />
+          <rect x="138" y="92" width="50" height="102" rx="11" style="fill:var(--pk)" />
+          <rect x="147" y="104" width="32" height="24" rx="5" style="fill:var(--pb)" />
+          <circle cx="163" cy="150" r="10" style="fill:var(--pd)" /><circle cx="163" cy="176" r="5" style="fill:var(--pa)" />
+        </g></symbol>
+      </defs>
+    </svg>
+      <section class="web" aria-label="Appky svázané s KISSJ">
+        <svg class="ropes" viewBox="0 0 1200 900" aria-hidden="true">
+          {ropes.map((r) => r.kind === 'cut'
+            ? <g class="rope rope--cut"><path pathLength="100" stroke-dasharray="38 16 100" d={r.d} /></g>
+            : r.kind === 'plan'
+            ? <path class="rope-plan" d={r.d} />
+            : <>
+                {r.kind === 'dev' && <path class="rope-plan" d={r.d} />}
+                <g class="rope">
+                  <path pathLength="100" stroke-dasharray={`${r.done ?? 100} 100`} d={r.d} />
+                  <path class="twist" pathLength="100" style={`stroke-dasharray:${twist(r.done ?? 100)}`} d={r.d} />
+                </g>
+              </>)}
+          {ropes.map((r) => <circle class="knot" cx={start(r.d)[0]} cy={start(r.d)[1]} r="13" />)}
+          {ropes.filter((r) => r.kind === 'live').map((r) => <circle class="knot" cx={end(r.d)[0]} cy={end(r.d)[1]} r="11" />)}
+        </svg>
+        {web.map(([id, x, y, w, rot]) => {
+          const a = by[id];
+          const f = facts[id];
+          return (
+            <div class={`node node--${a.stage}`} style={`left:${x}%;top:${y}%;width:${w}cqw;--rot:${rot}deg`}>
+              <a class="node-link" href={a.url} title={`${a.name} — ${a.what}`}>
+                <AppObj id={a.id} stage={a.stage} />
+                <span class="tag lbl"><svg class={`mark mark--${a.stage}`} viewBox="0 0 24 24" aria-hidden="true"><use href={`#mark-${a.stage}`} /></svg>{a.name}</span>
+              </a>
+              <a class="facts" href={a.more}>
+                <b class="display">{stateName[a.stage]}</b>
+                {f && <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M2 12h5.5M16.5 12H22" /></svg>{num(f.commits)} commitů</span>}
+                {f && <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 2v5M16 2v5" /></svg>{day(f.pushed)}</span>}
+                {f?.ok && <span class="facts-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" /></svg>{f.ok}</span>}
+                {a.issue && <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg>issue #{a.issue}</span>}
+              </a>
+            </div>
+          );
+        })}
+      </section>

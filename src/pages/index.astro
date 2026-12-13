@@ -1,20 +1,95 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import HeroSection from '../components/HeroSection.astro';
-import KissjInfo from '../components/KissjInfo.astro';
-import Services from '../components/Services.astro';
+// The SRT page, stacked by subject: KISSJ (now and next), the other apps, the events, contact.
+// The stylesheets are imported in this order on purpose: later files override earlier ones.
+import '../styles/base.css';
+import '../styles/gear.css';
+import '../styles/apps.css';
+import '../styles/page.css';
+import '../styles/skin-o27.css';
+import '../styles/skin-n27.css';
+import Skins from '../components/Skins.astro';
+import GearNow from '../components/GearNow.astro';
+import GearDone from '../components/GearDone.astro';
+import Stats from '../components/Stats.astro';
+import GearNext from '../components/GearNext.astro';
+import AppsWeb from '../components/AppsWeb.astro';
+import Past from '../components/Past.astro';
 import Contact from '../components/Contact.astro';
+
+const title = 'SRT — Skautský registrační tým';
+const description = 'Skautský registrační tým řeší přihlašování na velké skautské akce.';
 ---
-
-<Layout title="Skautský Registrační Tým" description="Zjednodušujeme registrace na skautské akce">
-
-  <HeroSection />
-
-  <section class="max-w-5xl mx-auto px-4 py-12 grid gap-6 md:grid-cols-2">
-    <KissjInfo />
-    <Services />
-    <Contact mail="tbd@example.com" github="https://github.com/SkautDevs/kissj" />
-  </section>
-
-</Layout>
-
+<!doctype html>
+<html lang="cs" data-skin="base" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      // Dress the page before it is drawn: the skin from ?skin=, the side from ?theme= or else from the system setting
+      // (which is how KISSJ picks it). Nothing is stored in the browser. Without scripts the page is neutral and light.
+      {
+        const q = new URLSearchParams(location.search);
+        const root = document.documentElement;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        if (['base', 'o27', 'n27', 'cej26'].includes(q.get('skin'))) root.dataset.skin = q.get('skin');
+        const asked = ['light', 'dark'].includes(q.get('theme'));
+        root.dataset.theme = asked ? q.get('theme') : system.matches ? 'dark' : 'light';
+        // no side asked for in the address: keep following the system setting while the page is open
+        system.addEventListener('change', (e) => {
+          if (!new URLSearchParams(location.search).has('theme')) root.dataset.theme = e.matches ? 'dark' : 'light';
+          document.dispatchEvent(new Event('themechange'));
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1 class="display"><span class="woggle" aria-hidden="true"></span>SRT</h1>
+        <p>{description}</p>
+        <a class="hero-cta display" href="#kontakt">Chci KISSJ na svou akci</a>
+      </div>
+      <Skins />
+    </header>
+    <main>
+      <h2 class="era display">KISSJ</h2>
+      <GearNow />
+      <GearDone />
+      <h2 class="era era--next display">Chystáme</h2>
+      <GearNext />
+      <h2 class="era display" style="margin-top:72px">Appky</h2>
+      <AppsWeb />
+      <h2 class="era display">Akce</h2>
+      <Past />
+      <Stats />
+      <h2 class="era display" style="margin-top:88px">Kontakt</h2>
+      <Contact />
+    </main>
+    <footer class="foot">
+      <button type="button" class="tag-slot" aria-label="Jiný obrázek"><img src="/assets/o27/tags/tag_motiv_stan_o.svg" alt="" /></button>
+      <a class="tag contact-gh" href="https://github.com/SkautDevs">github.com/SkautDevs</a>
+      <p class="foot-note">
+        &copy; {new Date().getFullYear()} Junák – český skaut, Skautský registrační tým<br />
+        {/* the same credit line and link as KISSJ's Czech footer (src/Templates/cs.yaml _layout.creator, _layout.twig) */}
+        <a href="https://devs.skauting.cz/">se ♥ na dlani vytvořil Lung &amp; company</a>
+      </p>
+    </footer>
+    <script is:inline>
+      // Obrok 27 easter egg, as in KISSJ: the drawing on the footer wall changes on click.
+      {
+        const tags = ['stan', 'cihla', 'hvezda', 'hvezda-man', 'lilie', 'obrok', 'slib', 'uzel'];
+        const img = document.querySelector('.tag-slot img');
+        let at = 0;
+        document.querySelector('.tag-slot').addEventListener('click', () => {
+          at = (at + 1 + Math.floor(Math.random() * (tags.length - 1))) % tags.length;
+          img.src = `/assets/o27/tags/tag_motiv_${tags[at]}_o.svg`;
+        });
+      }
+    </script>
+  </body>
+</html>

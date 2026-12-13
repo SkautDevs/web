@@ -1,0 +1,17 @@
+---
+// KISSJ in numbers, as pebbles. Hand-kept on purpose (user's decision): counted on 2026-12-10, shown with a plus.
+// People: sum of capacity.total.used from the public endpoint https://kissj.net/v3/event/<slug>/stats over
+// all 16 events in production KISSJ (sent, approved or paid registrations). The four oldest events on the
+// page (CEJ 2018, Korbo 2018, 2019, 2021) ran on an earlier database and are not in the sum.
+// Commits: the public default branch of the kissj repo on GitHub, read on 2026-12-11; the same number as on the
+// KISSJ card in AppsWeb.astro. Keep the two equal. Events and years: the list in Past.astro.
+const stats: [string, string, string?][] = [
+  ['11 451+', 'přihlášených lidí', 'k prosinci 2026'],
+  ['18', 'akcí'],
+  ['9', 'let'],
+  ['1 537', 'commitů'],
+];
+---
+<ul class="stats" aria-label="KISSJ v číslech">
+  {stats.map(([n, l, note]) => <li><b class="display">{n}</b><span>{l}</span>{note && <small>{note}</small>}</li>)}
+</ul>

@@ -1,0 +1,23 @@
+---
+// Planned KISSJ features: only the big ones, as a still row of pencil outlines (user's pick: issues 378–385
+// without 379, which is the Safety app). #382 is finished and #384 was closed as not planned, so five remain.
+// Every item is an open issue in SkautDevs/kissj (read 2026-12-11).
+const issue = (n: number) => `https://github.com/SkautDevs/kissj/issues/${n}`;
+const plans: { n: number; t: string; d: string }[] = [
+  { n: 383, t: 'Merch', d: '<path d="M40 8L10 26l12 22 14-8v62h48V40l14 8 12-22L80 8c-4 12-36 12-40 0z"/>' },
+  { n: 378, t: 'Audit log', d: '<path d="M22 10h68c6 0 10 4 10 10v80H32c-6 0-10-4-10-10zM22 90c0-6 4-10 10-10h68M42 30h38M42 46h38M42 62h22"/>' },
+  { n: 380, t: 'Storno po splatnosti', d: '<circle cx="54" cy="52" r="40"/><path d="M54 28v24l15 10M88 82l20 20M108 82l-20 20"/>' },
+  { n: 381, t: 'Vratky', d: '<circle cx="72" cy="55" r="34"/><path d="M60 55h26M60 55l10-10M60 55l10 10M28 55H8M17 46l-9 9 9 9"/>' },
+  { n: 385, t: 'Účast do skautISu', d: '<path d="M18 62v36h84V62M60 10v58M40 50l20 20 20-20"/>' },
+];
+---
+<section class="plans" aria-label="Co chystáme">
+  <div class="mascot" aria-hidden="true"></div>
+  {plans.map((p) => (
+    <a class="ghost" href={issue(p.n)}>
+      <svg viewBox="0 0 120 110" aria-hidden="true" set:html={p.d} />
+      <span class="tag">{p.t}</span>
+      <em>#{p.n}</em>
+    </a>
+  ))}
+</section>
