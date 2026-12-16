@@ -30,7 +30,7 @@
       .mail-alt svg { width: 20px; height: 20px; flex: none; }
       .sticker { position: absolute; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; font-size: 17px; border: 3px solid var(--bg); filter: none !important; }
       .sticker--cs { background: var(--hot); color: var(--hot-ink); right: 4%; top: -22px; transform: rotate(12deg); }
-      .sticker--sk { background: var(--paper); color: var(--paper-ink); right: -4%; top: 22px; transform: rotate(-8deg); }
+      .sticker--sk { background: var(--paper); color: var(--paper-ink); right: max(-4%, -14px); top: 22px; transform: rotate(-8deg); }
       .sticker--en { background: var(--deep); color: #fff; right: 8%; top: 62px; transform: rotate(6deg); }
 
       /* --- approved form --- */
@@ -140,7 +140,8 @@
       .stage-arrow { flex: none; width: 64px; }
 
       /* --- future: planned features roll past as small pencil outlines; hover stops the belt and grows the item --- */
-      .belts { position: relative; display: grid; gap: 4px; padding: 44px 0 40px; }
+      /* minmax(0, …): an auto column would grow to the whole rolling track, and Android then zooms the page out to fit it */
+      .belts { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 44px 0 40px; }
       .mascot { position: absolute; right: max(24px, calc(50% - 616px)); top: -128px; width: 118px; height: 150px; background: var(--mascot) center / contain no-repeat; transform: rotate(8deg); }
       .belt { overflow-x: clip; }
       .belt-track { display: flex; width: max-content; animation: roll 60s linear infinite; }
@@ -205,4 +206,9 @@
         .ghost { width: 118px; }
         .ghost:hover, .ghost:focus-visible { transform: scale(1.45); }
         .mascot { width: 76px; height: 98px; top: -96px; }
+      }
+      /* tablets: the small things lie two in a row; dense, so the phone moves up next to the payment slip */
+      @media (min-width: 740px) and (max-width: 900px) {
+        .table { grid-auto-flow: dense; }
+        .mail, .form, .slip, .gate { grid-column: span 1; }
       }

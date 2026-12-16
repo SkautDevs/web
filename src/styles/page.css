@@ -1,4 +1,4 @@
-/* Page layout: hero, numbers, past events, contact, footer. */
+/* Page layout: hero, numbers, past events, team, contact, footer. */
 .hero-cta { display: inline-block; margin-top: 18px; padding: 13px 20px 11px; font-size: 17px; text-decoration: none; background: var(--hot); color: var(--hot-ink); border-radius: 20px 26px 18px 28px / 24px 18px 26px 20px; }
 .sub { display: flex; justify-content: center; margin: 8px 0 -8px; }
 
@@ -34,6 +34,22 @@
 .yrs i { padding: 3px 8px 3px; border-radius: 12px 15px 11px 16px / 14px 11px 15px 12px; background: var(--accent); color: var(--accent-ink); font-style: normal; font-size: clamp(12px, 1.3vw, 16px); line-height: 1; box-shadow: 0 3px 6px var(--shadow); }
 .ed--open .yrs i { background: var(--hot); color: var(--hot-ink); }
 
+/* team: the promise in big letters, under it the things the team brings along */
+.team { max-width: 1280px; margin-inline: auto; padding: 36px 32px 0; }
+.team-lead { margin: 0; text-align: center; font-size: clamp(30px, 5.4vw, 68px); line-height: 1.08; text-wrap: balance; color: var(--ink); }
+.team-lead span { color: var(--accent-line); }
+.team-kit { display: grid; grid-template-columns: 1fr 1.45fr repeat(4, 1fr); gap: 40px 24px; margin-top: 52px; }
+/* all drawings stand on one line, whatever their height; captions hang below it */
+.kit { display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0; }
+.kit svg { display: block; width: 100%; height: 190px; overflow: visible; filter: drop-shadow(0 14px 16px var(--shadow)); transform: rotate(-2deg); }
+.kit:nth-child(even) svg { transform: rotate(2deg); }
+.kit .tag { position: relative; margin-top: 14px; white-space: normal; text-align: center; text-wrap: balance; }
+.kit text { font-family: var(--display); font-weight: var(--display-weight, 700); }
+.kit-line { fill: none; stroke: var(--line); stroke-width: 7; stroke-linecap: round; }
+.kit--net svg { padding-inline: 18px; }
+.kit-plan { fill: none; stroke: var(--accent-line); stroke-width: 4; stroke-dasharray: 8 7; stroke-linecap: round; stroke-linejoin: round; }
+.kit--star svg { filter: none; }
+
 /* contact */
 .contact { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 44px 84px; padding: 64px 24px 22px; }
 .envelope { position: relative; display: block; width: min(100%, 420px); text-decoration: none; transform: rotate(-3deg); filter: drop-shadow(0 20px 24px var(--shadow)); transition: transform .25s; }
@@ -42,11 +58,6 @@
 .contact-cta { position: absolute; left: -14px; right: -14px; top: 44%; border-radius: 22px 30px 20px 34px / 28px 20px 30px 22px; padding: 16px 10px 14px; text-align: center; font-size: clamp(17px, 2.4vw, 24px); background: var(--accent); color: var(--accent-ink); transform: rotate(-4deg); }
 .contact-gh { text-decoration: none; }
 /* the second, smaller action: a blank name badge for whoever wants to join the team */
-/* the sketched plan: help with the process of registration and check-in; an object, not a link */
-.plan { display: flex; flex-direction: column; align-items: center; width: 214px; margin: 0; transform: rotate(-7deg); }
-.plan svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 14px 16px var(--shadow)); }
-.plan text { font-family: var(--display); font-weight: var(--display-weight, 700); }
-.plan .tag { position: relative; margin-top: 2px; white-space: nowrap; transform: rotate(4deg); }
 .join { display: flex; flex-direction: column; align-items: center; width: 168px; text-decoration: none; transform: rotate(5deg); transition: transform .25s; }
 .join:hover, .join:focus-visible { transform: rotate(0deg) translateY(-6px); }
 .join svg { display: block; width: 100%; filter: drop-shadow(0 14px 16px var(--shadow)); }
@@ -60,10 +71,14 @@
 .tag-slot:focus-visible { outline: 3px solid var(--accent-line); outline-offset: 4px; }
 @media (max-width: 900px) { .tag-slot { top: -72px; width: 100px; height: 144px; } }
 
-@media (max-width: 900px) { .series-wall { gap: 36px 28px; padding: 0 16px; } .stats li { min-width: 108px; padding: 16px 18px 14px; } .stats li:first-child { padding: 22px 34px 20px; } .contact { gap: 36px; } }
+@media (max-width: 900px) { .series-wall { gap: 36px 28px; padding: 0 16px; } .stats li { min-width: 108px; padding: 16px 18px 14px; } .stats li:first-child { padding: 22px 34px 20px; } .contact { gap: 36px 84px; } }
 
 /* the woggle (turbánek) from the Junák graphic manual, chapter 9.2 "Doplňkové symboly", as the SRT mark; the file is turned by -3 degrees so the knot sits level (user request) */
 .top h1 { display: flex; align-items: center; gap: .14em; }
 .woggle { flex: none; width: .98em; height: .756em; background: var(--top-accent); -webkit-mask: url(/assets/woggle.svg) center / contain no-repeat; mask: url(/assets/woggle.svg) center / contain no-repeat; }
 /* the skin screens stay beside the title on wide screens; the tagline wraps instead */
 @media (min-width: 901px) { .top { flex-wrap: nowrap; } .top > div:first-child { min-width: 0; } .skins { flex: none; } }
+
+/* six things: one row, three in a row on tablets, two on phones */
+@media (max-width: 1100px) { .team-kit { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .team { padding-inline: 16px; } .team-kit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 36px; } .kit svg { height: 140px; } .kit .tag { font-size: 12px; padding-inline: 11px; } }

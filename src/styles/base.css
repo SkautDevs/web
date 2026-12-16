@@ -211,6 +211,10 @@ a { color: inherit; }
   line-height: 1;
 }
 
+/* body's clip only hides the overflow, the page still counts as that wide and Android zooms out to fit it;
+   clipping here as well keeps the tilted things that stick out (stickers) from widening the page */
+main { overflow-x: clip; }
+
 /* ---------- header ---------- */
 .top {
   display: flex;

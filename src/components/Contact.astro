@@ -1,35 +1,10 @@
 ---
 // Two actions, both a mail to the team (address given by the user): the big envelope for organisers,
 // and a smaller blank name badge for people who want to join the team.
-// Before them lies a sketched plan (not a link): the team also helps organisers set up the process
-// of registration and check-in, from the sign-up form to the gate.
 const mail = 'devs@skaut.cz';
 const joinSubject = encodeURIComponent('Chci stavět s vámi');
 ---
 <section class="contact" id="kontakt" aria-label="Kontakt">
-  <figure class="plan">
-    <svg viewBox="0 0 260 300" aria-hidden="true">
-      <rect x="12" y="10" width="236" height="280" style="fill:var(--paper)" />
-      <!-- the route: sign-up form, approval, payment, gate -->
-      <path d="M64 62Q168 40 192 116Q160 176 70 180Q44 236 190 240" style="fill:none;stroke:var(--paper-ink);stroke-width:5;stroke-dasharray:3 13;stroke-linecap:round" />
-      <circle cx="64" cy="62" r="27" style="fill:var(--accent)" />
-      <rect x="52" y="46" width="24" height="32" style="fill:var(--paper)" /><path d="M57 55h14M57 62h14M57 69h8" style="fill:none;stroke:var(--paper-ink);stroke-width:3" />
-      <circle cx="192" cy="116" r="27" style="fill:var(--ok-c)" />
-      <path d="M179 117l9 9 17-20" style="fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round" />
-      <circle cx="70" cy="180" r="27" style="fill:var(--hot)" />
-      <text x="70" y="190" text-anchor="middle" style="fill:var(--hot-ink);font-size:25px">Kč</text>
-      <circle cx="190" cy="240" r="27" style="fill:var(--deep)" />
-      <rect x="174" y="232" width="7" height="24" rx="2" style="fill:var(--paper)" />
-      <g transform="rotate(-22 177 236)"><rect x="175" y="231" width="36" height="8" rx="2" style="fill:var(--paper)" /><rect x="186" y="231" width="7" height="8" style="fill:var(--hot)" /><rect x="199" y="231" width="7" height="8" style="fill:var(--hot)" /></g>
-      <!-- the pencil that drew it, lying along the edge of the sheet -->
-      <g transform="rotate(9 236 80)">
-        <rect x="229" y="34" width="14" height="96" style="fill:var(--accent)" />
-        <rect x="229" y="20" width="14" height="16" rx="3" style="fill:var(--hot)" />
-        <path d="M229 130l7 22 7-22z" style="fill:#e9d9b8" /><path d="M233.500 144l2.500 8 2.500-8z" style="fill:var(--paper-ink)" />
-      </g>
-    </svg>
-    <figcaption class="tag">Poradíme s registrací i check-inem</figcaption>
-  </figure>
   <a class="envelope" href={`mailto:${mail}`}>
     <svg viewBox="0 0 320 210" aria-hidden="true">
       <rect x="4" y="4" width="312" height="202" style="fill:var(--paper)" />

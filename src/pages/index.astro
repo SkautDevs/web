@@ -1,5 +1,5 @@
 ---
-// The SRT page, stacked by subject: KISSJ (now and next), the other apps, the events, contact.
+// The SRT page, stacked by subject: KISSJ (now and next), the other apps, the events, the team, contact.
 // The stylesheets are imported in this order on purpose: later files override earlier ones.
 import '../styles/base.css';
 import '../styles/gear.css';
@@ -14,6 +14,7 @@ import Stats from '../components/Stats.astro';
 import GearNext from '../components/GearNext.astro';
 import AppsWeb from '../components/AppsWeb.astro';
 import Past from '../components/Past.astro';
+import Team from '../components/Team.astro';
 import Contact from '../components/Contact.astro';
 
 const title = 'SRT — Skautský registrační tým';
@@ -67,6 +68,8 @@ const description = 'Skautský registrační tým řeší přihlašování na ve
       <h2 class="era display">Akce</h2>
       <Past />
       <Stats />
+      <h2 class="era display" style="margin-top:88px">Tým,</h2>
+      <Team />
       <h2 class="era display" style="margin-top:88px">Kontakt</h2>
       <Contact />
     </main>
